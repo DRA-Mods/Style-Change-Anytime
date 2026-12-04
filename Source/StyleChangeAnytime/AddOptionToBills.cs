@@ -27,7 +27,7 @@ public static class AddOptionToBills
         {
             var ci = instr[i];
 
-            // There's 2 places where ModsConfig.IdeologyActive is called, we need to taget only one of them.
+            // There's 2 places where ModsConfig.IdeologyActive is called, we need to target only one of them.
             if (i + 2 < instr.Count && ci.Calls(ideologyActiveGetter) && instr[i + 2].Calls(ideoManagerGetter))
             {
                 // Insert this
