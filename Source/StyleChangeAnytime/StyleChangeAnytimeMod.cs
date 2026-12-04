@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using System.Reflection;
+using HarmonyLib;
 using Multiplayer.API;
 using StyleChangeAnytime.Compat;
 using UnityEngine;
@@ -10,8 +11,7 @@ public class StyleChangeAnytimeMod : Mod
 {
     public const string ModName = "Style Change Anytime";
 
-    private static Harmony harmony;
-    internal static Harmony Harmony => harmony ??= new Harmony("Dra.StyleChangeAnytime");
+    internal static Harmony Harmony => field ??= new Harmony("Dra.StyleChangeAnytime");
     public static StyleChangeAnytimeSettings settings;
 
     public StyleChangeAnytimeMod(ModContentPack content) : base(content)
@@ -20,7 +20,7 @@ public class StyleChangeAnytimeMod : Mod
 
         LongEventHandler.ExecuteWhenFinished(() =>
         {
-            Harmony.PatchAllUncategorized();
+            Harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
             if (settings.rpgStyleInventoryCompatibility)
                 RpgStyleInventory.Patch();
             if (MP.enabled)
