@@ -4,7 +4,7 @@ using Multiplayer.API;
 
 namespace StyleChangeAnytime.Compat;
 
-public class MpUtils
+public static class MpUtils
 {
     public static bool CanUseDevMode
     {
