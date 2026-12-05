@@ -24,7 +24,7 @@ public class StyleChangeAnytimeMod : Mod
             if (settings.rpgStyleInventoryCompatibility)
                 RpgStyleInventory.Patch();
             if (MP.enabled)
-                MP.RegisterAll();
+                MP.RegisterAll(Assembly.GetExecutingAssembly());
         });
     }
 
