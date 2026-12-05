@@ -34,7 +34,7 @@ public static class AddOptionToThings
             yield return changeStyleGizmo;
     }
 
-    private static Gizmo GetChangeStyleGizmo(ThingWithComps thing)
+    private static Command_Action GetChangeStyleGizmo(ThingWithComps thing)
     {
         thing = thing.GetInnerIfMinified() as ThingWithComps;
 
