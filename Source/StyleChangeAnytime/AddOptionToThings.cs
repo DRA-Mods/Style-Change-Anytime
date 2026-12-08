@@ -157,7 +157,7 @@ public static class AddOptionToThings
         {
             var innerThing = thing.GetInnerIfMinified();
             if ((GenConstruct.BuiltDefOf(innerThing.def) as ThingDef ?? innerThing.def) != defToChange)
-                return;
+                continue;
 
             ChangeStyleOf(thing, defToChange, styleDef, index, canUseDevMode);
         }
