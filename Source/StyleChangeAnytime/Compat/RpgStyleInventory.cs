@@ -41,7 +41,7 @@ public static class RpgStyleInventory
 
         try
         {
-            StyleChangeAnytimeMod.Harmony.UnpatchCategory(PatchCategory);
+            StyleChangeAnytimeMod.Harmony.UnpatchCategory(Assembly.GetExecutingAssembly(), PatchCategory);
             IsPatched = false;
         }
         catch (Exception e)
