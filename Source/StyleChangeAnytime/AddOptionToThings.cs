@@ -72,13 +72,14 @@ public static class AddOptionToThings
     {
         var thingDef = GenConstruct.BuiltDefOf(thing.def) as ThingDef ?? thing.def;
         var stuff = thing.Stuff;
-        var color = stuff == null ? Color.white : thing.def.GetColorForStuff(stuff);
+        var color = stuff == null ? Color.white : thingDef.GetColorForStuff(stuff);
 
         var options = new List<FloatMenuOption>();
 
-        AddOptions(thing.Graphic, null, "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst());
+        // Use the def's graphic rather than thing.Graphic, which returns the current style's graphic if the thing has one.
+        AddOptions(thingDef.graphicData?.Graphic, null, "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst());
 
-        if (thing.def.CanBeStyled())
+        if (thingDef.CanBeStyled())
         {
             if (ModsConfig.IdeologyActive && !styles.NullOrEmpty())
             {
@@ -95,9 +96,9 @@ public static class AddOptionToThings
                 }
             }
 
-            if (!thing.def.randomStyle.NullOrEmpty())
+            if (!thingDef.randomStyle.NullOrEmpty())
             {
-                foreach (var randomStyle in thing.def.randomStyle)
+                foreach (var randomStyle in thingDef.randomStyle)
                 {
                     AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle));
                 }
