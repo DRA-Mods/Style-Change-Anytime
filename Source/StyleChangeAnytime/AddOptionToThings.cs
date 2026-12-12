@@ -193,9 +193,13 @@ public static class AddOptionToThings
     {
         if (!thing.def.CanHaveFaction)
             return true;
-        if ((!MP.IsInMultiplayer || canUseDevMode) && StyleChangeAnytimeMod.settings.ignoreFactionCheck)
+        if (CanIgnoreFaction(canUseDevMode))
             return true;
 
         return thing.Faction == Faction.OfPlayer;
     }
+
+    // In MP the faction check can only be ignored with dev mode.
+    internal static bool CanIgnoreFaction(bool canUseDevMode)
+        => (!MP.IsInMultiplayer || canUseDevMode) && StyleChangeAnytimeMod.settings.ignoreFactionCheck;
 }
