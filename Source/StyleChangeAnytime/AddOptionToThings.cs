@@ -100,7 +100,7 @@ public static class AddOptionToThings
             {
                 foreach (var randomStyle in thingDef.randomStyle)
                 {
-                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle));
+                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle.StyleDef));
                 }
             }
         }
