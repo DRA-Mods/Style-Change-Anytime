@@ -69,7 +69,7 @@ public class StyleChangeAnytimeSettings : ModSettings
         listing.CheckboxLabeled(
             "StyleChangeAnytimeIgnoreFactionCheck".Translate().CapitalizeFirst(),
             ref ignoreFactionCheck,
-            "StyleChangeAnytimeIgnoreFactionCheckTooltip".Translate());
+            $"{"StyleChangeAnytimeIgnoreFactionCheckTooltip".Translate()}\n\n{"StyleChangeAnytimeIgnoreFactionCheckTooltipMultiplayer".Translate()}");
 
         listing.GapLine();
 

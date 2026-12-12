@@ -12,6 +12,8 @@
 
     <StyleChangeAnytimeIgnoreFactionCheck>ignore faction checks</StyleChangeAnytimeIgnoreFactionCheck>
     <StyleChangeAnytimeIgnoreFactionCheckTooltip>If enabled, it'll be possible to change the appearance of anything not owned by the player.\n\nNormally, only things that are owned/claimed by the player or things that cannot have faction (like items, chunks, plants) can be modified.</StyleChangeAnytimeIgnoreFactionCheckTooltip>
+    <!-- Added at the end of the tooltip above. Only used by the 1.7 version and later. -->
+    <StyleChangeAnytimeIgnoreFactionCheckTooltipMultiplayer>In Multiplayer, this only has an effect if you have access to dev mode.</StyleChangeAnytimeIgnoreFactionCheckTooltipMultiplayer>
 
     <StyleChangeAnytimeApplyToBuildings>enabled for buildings</StyleChangeAnytimeApplyToBuildings>
     <StyleChangeAnytimeApplyToBuildingsTooltip>If enabled, it'll be possible to change the appearance of already crafted items (when a valid building is selected).</StyleChangeAnytimeApplyToBuildingsTooltip>
