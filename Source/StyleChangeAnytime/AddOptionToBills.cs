@@ -18,8 +18,8 @@ public static class AddOptionToBills
         var instr = instructions.ToList();
 
         var methodToInsert = MethodUtilities.MethodOf(InsertBillMenu);
-        var ideologyActiveGetter = AccessTools.DeclaredPropertyGetter(typeof(ModsConfig), nameof(ModsConfig.IdeologyActive));
-        var ideoManagerGetter = AccessTools.DeclaredPropertyGetter(typeof(Find), nameof(Find.IdeoManager));
+        var ideologyActiveGetter = typeof(ModsConfig).DeclaredPropertyGetter(nameof(ModsConfig.IdeologyActive));
+        var ideoManagerGetter = typeof(Find).DeclaredPropertyGetter(nameof(Find.IdeoManager));
 
         var patched = 0;
 
