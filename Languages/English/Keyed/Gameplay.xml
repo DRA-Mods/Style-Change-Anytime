@@ -15,8 +15,11 @@
 
   <!-- Name for styles where there are none. Default/basic refers to something that has no style specified, -->
   <!-- while random style refers to something that's using random styles but has no built-in label for it. -->
+  <!-- Crafted style is the same as random style, but for styles that are only applied to things crafted by the -->
+  <!-- player. Those are a feature of Vanilla Expanded Framework. -->
   <StyleChangeAnytimeNoStyle>basic</StyleChangeAnytimeNoStyle>
   <StyleChangeAnytimeRandomStyle>random style</StyleChangeAnytimeRandomStyle>
+  <StyleChangeAnytimePlayerCraftedStyle>crafted style</StyleChangeAnytimePlayerCraftedStyle>
 
   <!-- The first two are used for the change appearance gizmo and its description. -->
   <!-- The last one is used for the gizmo if it's disabled, or in the bills menu if something has no alternative appearances. -->

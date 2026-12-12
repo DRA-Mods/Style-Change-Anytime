@@ -87,14 +87,14 @@ public static class AddOptionToBills
         }
 
         var global = Faction.OfPlayer.ideos.PrimaryIdeo.style.StyleForThingDef(producedThing);
-        string globalStyleLabel = global == null ? "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst() : global.category.LabelCap;
+        string globalStyleLabel = global == null ? "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst() : StyleUtilities.GetCategoryLabel(global.category);
 
         string buttonText;
         if (instance.bill.globalStyle && ModsConfig.IdeologyActive)
             buttonText = $"{"UseGlobalStyle".Translate()} ({globalStyleLabel})";
         else
         {
-            buttonText = StyleUtilities.GetStyleLabel(instance.bill.style);
+            buttonText = StyleUtilities.GetStyleLabel(producedThing, instance.bill.style);
             // The index can be set without a style as well, when the basic graphic has multiple variants.
             if (instance.bill.graphicIndexOverride is { } graphicIndex)
                 buttonText = "StyleChangeAnytimeRandomIndexed".Translate(buttonText.Named("LABEL"), (graphicIndex + 1).Named("INDEX"));
@@ -123,18 +123,15 @@ public static class AddOptionToBills
                         if (producedThing != style.ThingDef)
                             continue;
 
-                        AddOptions(style.StyleDef.Graphic, style.StyleDef, styleCategoryDef.LabelCap);
+                        AddOptions(style.StyleDef.Graphic, style.StyleDef, StyleUtilities.GetCategoryLabel(styleCategoryDef));
                         break;
                     }
                 }
             }
 
-            if (!producedThing.randomStyle.NullOrEmpty())
+            foreach (var randomStyle in StyleUtilities.GetRandomStyles(producedThing))
             {
-                foreach (var randomStyle in producedThing.randomStyle)
-                {
-                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle.StyleDef));
-                }
+                AddOptions(randomStyle.Graphic, randomStyle, StyleUtilities.GetRandomStyleStringFor(producedThing, randomStyle));
             }
         }
 

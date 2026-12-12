@@ -18,7 +18,7 @@ public static class AddOptionToThings
     {
         if (ModsConfig.IdeologyActive)
             ChangeStyleTex = new("UI/Gizmos/ChangeStyle");
-        else if (ModLister.AnyModActiveNoSuffix(["OskarPotocki.VanillaFactionsExpanded.Core"]))
+        else if (VanillaExpandedFramework.IsActive)
             ChangeStyleTex = new("UI/VEF_ChangeGraphic");
         else
             ChangeStyleTex = new("UI/Icons/SwitchFaction");
@@ -92,18 +92,15 @@ public static class AddOptionToThings
                         if (thingDefStyle.ThingDef != thingDef)
                             continue;
 
-                        AddOptions(thingDefStyle.StyleDef.Graphic, thingDefStyle.StyleDef, thingDefStyle.StyleDef.Category.LabelCap);
+                        AddOptions(thingDefStyle.StyleDef.Graphic, thingDefStyle.StyleDef, StyleUtilities.GetCategoryLabel(thingDefStyle.StyleDef.Category));
                         break;
                     }
                 }
             }
 
-            if (!thingDef.randomStyle.NullOrEmpty())
+            foreach (var randomStyle in StyleUtilities.GetRandomStyles(thingDef))
             {
-                foreach (var randomStyle in thingDef.randomStyle)
-                {
-                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle.StyleDef));
-                }
+                AddOptions(randomStyle.Graphic, randomStyle, StyleUtilities.GetRandomStyleStringFor(thingDef, randomStyle));
             }
         }
 
