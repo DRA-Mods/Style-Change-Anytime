@@ -18,7 +18,7 @@ public static class AddOptionToThings
     {
         if (ModsConfig.IdeologyActive)
             ChangeStyleTex = new("UI/Gizmos/ChangeStyle");
-        else if (ModsConfig.IsActive("OskarPotocki.VanillaFactionsExpanded.Core") || ModsConfig.IsActive("OskarPotocki.VanillaFactionsExpanded.Core_steam"))
+        else if (ModLister.AnyModActiveNoSuffix(["OskarPotocki.VanillaFactionsExpanded.Core"]))
             ChangeStyleTex = new("UI/VEF_ChangeGraphic");
         else
             ChangeStyleTex = new("UI/Icons/SwitchFaction");
