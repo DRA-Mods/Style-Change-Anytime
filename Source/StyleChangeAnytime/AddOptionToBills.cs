@@ -89,9 +89,14 @@ public static class AddOptionToBills
         var global = Faction.OfPlayer.ideos.PrimaryIdeo.style.StyleForThingDef(producedThing);
         string globalStyleLabel = global == null ? "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst() : StyleUtilities.GetCategoryLabel(global.category);
 
+        // Global style requires Ideology and a style category. For anything else, globalStyle just means that nothing was picked for the bill.
+        var canUseGlobalStyle = ModsConfig.IdeologyActive && producedThing.CanBeStyled() && !relevantStyleCategories.NullOrEmpty();
+
         string buttonText;
-        if (instance.bill.globalStyle && ModsConfig.IdeologyActive)
+        if (instance.bill.globalStyle && canUseGlobalStyle)
             buttonText = $"{"UseGlobalStyle".Translate()} ({globalStyleLabel})";
+        else if (instance.bill.globalStyle)
+            buttonText = "StyleChangeAnytimeDefaultStyle".Translate().CapitalizeFirst();
         else
         {
             buttonText = StyleUtilities.GetStyleLabel(producedThing, instance.bill.style);
@@ -107,13 +112,16 @@ public static class AddOptionToBills
         var stuff = producedThing.MadeFromStuff ? GenStuff.DefaultStuffFor(producedThing) : null;
         var color = stuff == null ? Color.white : producedThing.GetColorForStuff(stuff);
 
+        // Resets the bill, so things like random styles can apply again. Using the global style does the same when it's available.
+        if (!canUseGlobalStyle)
+            options.Add(new FloatMenuOption("StyleChangeAnytimeDefaultStyle".Translate().CapitalizeFirst(), () => SetStyle(instance.bill, null, null, true), instance.bill.recipe.UIIconThing, instance.bill.recipe.UIIcon, orderInPriority: 1000));
+
         AddOptions(producedThing.graphicData.Graphic, null, "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst());
 
         if (producedThing.CanBeStyled())
         {
-            if (ModsConfig.IdeologyActive && !relevantStyleCategories.NullOrEmpty())
+            if (canUseGlobalStyle)
             {
-                // UseGlobalStyle requires ideology, but so should this branch
                 options.Add(new FloatMenuOption($"{"UseGlobalStyle".Translate()} ({globalStyleLabel})", () => SetStyle(instance.bill, global?.styleDef, null, true), instance.bill.recipe.UIIconThing, instance.bill.recipe.UIIcon, global?.styleDef, orderInPriority: 1000));
 
                 foreach (var styleCategoryDef in relevantStyleCategories)

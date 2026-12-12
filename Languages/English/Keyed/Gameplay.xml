@@ -17,6 +17,9 @@
   <!-- while random style refers to something that's using random styles but has no built-in label for it. -->
   <!-- Crafted style is the same as random style, but for styles that are only applied to things crafted by the -->
   <!-- player. Those are a feature of Vanilla Expanded Framework. -->
+  <!-- Default style is only used for bills. It means that no specific style was picked for the bill, so the crafted -->
+  <!-- thing may still get a random style. Only displayed if the bill can't use the global style. -->
+  <StyleChangeAnytimeDefaultStyle>default</StyleChangeAnytimeDefaultStyle>
   <StyleChangeAnytimeNoStyle>basic</StyleChangeAnytimeNoStyle>
   <StyleChangeAnytimeRandomStyle>random style</StyleChangeAnytimeRandomStyle>
   <StyleChangeAnytimePlayerCraftedStyle>crafted style</StyleChangeAnytimePlayerCraftedStyle>
