@@ -64,7 +64,7 @@ public static class RpgStyleInventory
                 return;
 
             // Check the pawn's faction here, since apparel and weapons don't have one for the sync method to check.
-            if (__0.Faction != Faction.OfPlayer && !AddOptionToThings.CanIgnoreFaction(MpUtils.CanUseDevMode))
+            if (__0.Faction != Faction.OfPlayer && !AddOptionToThings.CanIgnoreFaction)
                 return;
 
             if (__1 is not ThingWithComps thing)

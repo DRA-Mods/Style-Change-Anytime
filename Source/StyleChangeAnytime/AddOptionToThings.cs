@@ -42,7 +42,7 @@ public static class AddOptionToThings
             return null;
 
         // Only stuff owned by the player
-        if (!CanModify(thing, MpUtils.CanUseDevMode))
+        if (!CanModify(thing, CanIgnoreFaction))
             return null;
 
         if (!StyleUtilities.ShouldShow(thing))
@@ -122,8 +122,8 @@ public static class AddOptionToThings
                         options.Add(new FloatMenuOption(
                             "StyleChangeAnytimeRandomDefault".Translate(label.Named("LABEL")),
                             onlySpecifiedThing
-                                ? () => ChangeStyleOf(thing, thingDef, style, null, MpUtils.CanUseDevMode)
-                                : () => ChangeStyleOfAllAffected(thingDef, style, null, MpUtils.CanUseDevMode),
+                                ? () => ChangeStyleOf(thing, thingDef, style, null, CanIgnoreFaction)
+                                : () => ChangeStyleOfAllAffected(thingDef, style, null, CanIgnoreFaction),
                             icon,
                             color));
                     }
@@ -131,8 +131,8 @@ public static class AddOptionToThings
                     options.Add(new FloatMenuOption(
                         "StyleChangeAnytimeRandomIndexed".Translate(label.Named("LABEL"), (localIndex + 1).Named("INDEX")),
                         onlySpecifiedThing
-                            ? () => ChangeStyleOf(thing, thingDef, style, localIndex, MpUtils.CanUseDevMode)
-                            : () => ChangeStyleOfAllAffected(thingDef, style, localIndex, MpUtils.CanUseDevMode),
+                            ? () => ChangeStyleOf(thing, thingDef, style, localIndex, CanIgnoreFaction)
+                            : () => ChangeStyleOfAllAffected(thingDef, style, localIndex, CanIgnoreFaction),
                         icon,
                         color));
                 }
@@ -142,8 +142,8 @@ public static class AddOptionToThings
                 options.Add(new FloatMenuOption(
                     label,
                     onlySpecifiedThing
-                        ? () => ChangeStyleOf(thing, thingDef, style, null, MpUtils.CanUseDevMode)
-                        : () => ChangeStyleOfAllAffected(thingDef, style, null, MpUtils.CanUseDevMode),
+                        ? () => ChangeStyleOf(thing, thingDef, style, null, CanIgnoreFaction)
+                        : () => ChangeStyleOfAllAffected(thingDef, style, null, CanIgnoreFaction),
                     Widgets.GetIconFor(thingDef, stuff, style),
                     color));
             }
@@ -151,7 +151,7 @@ public static class AddOptionToThings
     }
 
     [SyncMethod(SyncContext.MapSelected)]
-    private static void ChangeStyleOfAllAffected(ThingDef defToChange, ThingStyleDef styleDef, int? index, bool canUseDevMode)
+    private static void ChangeStyleOfAllAffected(ThingDef defToChange, ThingStyleDef styleDef, int? index, bool ignoreFactionCheck)
     {
         foreach (var thing in Find.Selector.SelectedObjects.OfType<Thing>())
         {
@@ -159,19 +159,19 @@ public static class AddOptionToThings
             if ((GenConstruct.BuiltDefOf(innerThing.def) as ThingDef ?? innerThing.def) != defToChange)
                 continue;
 
-            ChangeStyleOf(thing, defToChange, styleDef, index, canUseDevMode);
+            ChangeStyleOf(thing, defToChange, styleDef, index, ignoreFactionCheck);
         }
     }
 
     // TODO: May need to handle the thing differently for items carried by pawns. Check once MP updates.
     [SyncMethod]
-    private static void ChangeStyleOf(Thing thing, ThingDef defToChange, ThingStyleDef styleDef, int? index, bool canUseDevMode)
+    private static void ChangeStyleOf(Thing thing, ThingDef defToChange, ThingStyleDef styleDef, int? index, bool ignoreFactionCheck)
     {
         var minified = thing as MinifiedThing;
         if (minified != null)
             thing = minified.InnerThing;
 
-        if (!CanModify(thing, canUseDevMode))
+        if (!CanModify(thing, ignoreFactionCheck))
             return;
 
         thing.StyleDef = styleDef;
@@ -188,17 +188,17 @@ public static class AddOptionToThings
             wearer.Drawer.renderer.SetAllGraphicsDirty();
     }
 
-    private static bool CanModify(Thing thing, bool canUseDevMode)
+    private static bool CanModify(Thing thing, bool ignoreFactionCheck)
     {
         if (!thing.def.CanHaveFaction)
             return true;
-        if (CanIgnoreFaction(canUseDevMode))
+        if (ignoreFactionCheck)
             return true;
 
         return thing.Faction == Faction.OfPlayer;
     }
 
-    // In MP the faction check can only be ignored with dev mode.
-    internal static bool CanIgnoreFaction(bool canUseDevMode)
-        => (!MP.IsInMultiplayer || canUseDevMode) && StyleChangeAnytimeMod.settings.ignoreFactionCheck;
+    // Only use from the interface, and pass the result to sync methods. It depends on the local player's settings and permissions.
+    internal static bool CanIgnoreFaction
+        => StyleChangeAnytimeMod.settings.ignoreFactionCheck && (!MP.IsInMultiplayer || MpUtils.CanUseDevMode);
 }
