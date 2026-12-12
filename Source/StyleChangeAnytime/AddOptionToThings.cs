@@ -61,6 +61,8 @@ public static class AddOptionToThings
             icon = ChangeStyleTex.Texture,
             Order = 15f,
             action = () => DisplayMenuFor(thing, relevantStyles, false),
+            // The action already handles everything selected, so don't open a menu for each grouped gizmo.
+            alsoClickIfOtherInGroupClicked = false,
         };
         if (!StyleUtilities.CanBeStyled(def, relevantStyles))
             gizmo.Disable("StyleChangeAnytimeChangeAppearanceDisabledNoCategories".Translate());
