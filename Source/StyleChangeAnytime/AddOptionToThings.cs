@@ -183,6 +183,10 @@ public static class AddOptionToThings
 
         if (thing.Spawned || minified is { Spawned: true })
             thing.DirtyMapMesh(thing.MapHeld);
+
+        // Worn apparel is part of the pawn's cached graphics. Equipped weapons aren't, they always draw using their current graphic.
+        if (thing is Apparel { Wearer: { } wearer })
+            wearer.Drawer.renderer.SetAllGraphicsDirty();
     }
 
     private static bool CanModify(Thing thing, bool canUseDevMode)
