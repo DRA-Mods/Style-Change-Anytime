@@ -8,8 +8,20 @@ namespace StyleChangeAnytime;
 
 public static class StyleUtilities
 {
-    public static string GetRandomStyleString(ThingStyleChance style)
-        => style.StyleDef.overrideLabel.CapitalizeFirst() ?? style.StyleDef.LabelCap.RawText ?? "StyleChangeAnytimeRandomStyle".Translate().CapitalizeFirst();
+    public static string GetRandomStyleString(ThingStyleDef style)
+        => style.overrideLabel.CapitalizeFirst() ?? style.LabelCap.RawText ?? "StyleChangeAnytimeRandomStyle".Translate().CapitalizeFirst();
+
+    public static string GetStyleLabel(ThingStyleDef style)
+    {
+        if (style == null)
+            return "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst();
+
+        // Only Ideology styles have a category, random styles don't.
+        if (style.Category != null)
+            return style.Category.LabelCap;
+
+        return GetRandomStyleString(style);
+    }
 
     public static Texture2D GetInnerGraphicFor(Graphic graphic, int? index)
         => (Texture2D)graphic.ExtractInnerGraphicFor(null, index).MatAt(Rot4.East).mainTexture;

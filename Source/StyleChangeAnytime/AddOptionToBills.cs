@@ -88,11 +88,17 @@ public static class AddOptionToBills
 
         var global = Faction.OfPlayer.ideos.PrimaryIdeo.style.StyleForThingDef(producedThing);
         string globalStyleLabel = global == null ? "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst() : global.category.LabelCap;
-        string currentStyleLabel = instance.bill.style?.Category?.LabelCap ?? "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst();
 
-        var buttonText = instance.bill.globalStyle && ModsConfig.IdeologyActive ? $"{"UseGlobalStyle".Translate()} ({globalStyleLabel})" : currentStyleLabel;
-        if ((!instance.bill.globalStyle || !ModsConfig.IdeologyActive) && instance.bill.style != null && instance.bill.graphicIndexOverride != null)
-            buttonText = $"{buttonText} {instance.bill.graphicIndexOverride.Value + 1}";
+        string buttonText;
+        if (instance.bill.globalStyle && ModsConfig.IdeologyActive)
+            buttonText = $"{"UseGlobalStyle".Translate()} ({globalStyleLabel})";
+        else
+        {
+            buttonText = StyleUtilities.GetStyleLabel(instance.bill.style);
+            // The index can be set without a style as well, when the basic graphic has multiple variants.
+            if (instance.bill.graphicIndexOverride is { } graphicIndex)
+                buttonText = "StyleChangeAnytimeRandomIndexed".Translate(buttonText.Named("LABEL"), (graphicIndex + 1).Named("INDEX"));
+        }
 
         if (!listing.ButtonText(buttonText))
             return;
@@ -127,7 +133,7 @@ public static class AddOptionToBills
             {
                 foreach (var randomStyle in producedThing.randomStyle)
                 {
-                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle));
+                    AddOptions(randomStyle.StyleDef.Graphic, randomStyle.StyleDef, StyleUtilities.GetRandomStyleString(randomStyle.StyleDef));
                 }
             }
         }
