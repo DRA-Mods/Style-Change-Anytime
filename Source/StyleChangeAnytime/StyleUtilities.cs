@@ -96,7 +96,7 @@ public static class StyleUtilities
             .ConcatIfNotNull(primary?.thingStyleCategories.Select(c => c.category))
             .ToList();
 
-        var result = list.Where(def => all.Contains(def)).ToList();
+        var result = list.Where(all.Contains).ToList();
         if (result.Any())
             return result;
         return list;
