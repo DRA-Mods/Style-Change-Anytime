@@ -16,6 +16,10 @@ public class StyleChangeAnytimeMod : Mod
 
     public StyleChangeAnytimeMod(ModContentPack content) : base(content)
     {
+        // Must be done before reading the settings. If the game was restarted to use the host's settings, Multiplayer redirects
+        // the settings files of mods that aren't ignored. Ours wouldn't be there, so we'd end up with the default settings.
+        // Multiplayer is supposed to load before any other mod, so it should always be loaded by now.
+        var ignoredSettingsMismatch = MpUtils.TryIgnoreSettingsMismatch(content.ModMetaData.PackageIdNonUnique);
         settings = GetSettings<StyleChangeAnytimeSettings>();
 
         LongEventHandler.ExecuteWhenFinished(() =>
@@ -24,7 +28,11 @@ public class StyleChangeAnytimeMod : Mod
             if (settings.rpgStyleInventoryCompatibility)
                 RpgStyleInventory.Patch();
             if (MP.enabled)
+            {
                 MP.RegisterAll(Assembly.GetExecutingAssembly());
+                if (!ignoredSettingsMismatch)
+                    Log.Warning($"[{ModName}] - could not add the mod to Multiplayer's ignored configs. Multiplayer will warn if the mod's settings don't match the host's.");
+            }
         });
     }
 
