@@ -8,7 +8,10 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <author>Sokyran, Hush</author>
+  <authors>
+    <li>Sokyran</li>
+    <li>Hush</li>
+  </authors>
   <modDependenciesByVersion>
     <v1.4>
       <li>
@@ -38,7 +41,9 @@
     <li>rwmt.Multiplayer</li>
   </loadAfter>
   <description>
-Do you like my mods? You can support me on Ko-Fi: https://ko-fi.com/sokyran
+Do you like my mods? You can support me:
+Patreon: https://patreon.com/Sokyran
+Ko-Fi: https://ko-fi.com/sokyran
 
 This mod allows you to manually select a specific graphic for your buildings, items, production bills, or even plants and chunks. You're able to pick from any supported graphics, be it random graphic (like sculptures), Ideology styles, or random styles (like Royalty samurai helmet), or a mix of them (like Ideology styled sculptures).
 
@@ -48,7 +53,9 @@ The option to change styles is applied by default to everything possible (except
   </description>
   <descriptionsByVersion>
     <v1.4>
-Do you like my mods? You can support me on Ko-Fi: https://ko-fi.com/sokyran
+Do you like my mods? You can support me:
+Patreon: https://patreon.com/Sokyran
+Ko-Fi: https://ko-fi.com/sokyran
 
 The 1.4 update brought us an option to pick the style of blueprints and recipes - however, this can only be used in classical mode/if the ideology system is inactive.
 
@@ -59,7 +66,9 @@ By default, only the styles of the primary ideology can be picked. This can be c
 The option to change style is applied by default to all the mentioned things (buildings, items, blueprints, bills) - this can be changed to display them only for specific things depending on preferences.
     </v1.4>
     <v1.5>
-Do you like my mods? You can support me on Ko-Fi: https://ko-fi.com/sokyran
+Do you like my mods? You can support me:
+Patreon: https://patreon.com/Sokyran
+Ko-Fi: https://ko-fi.com/sokyran
 
 The 1.4 update brought us an option to pick the style of blueprints and recipes - however, this can only be used in classical mode/if the ideology system is inactive.
 
