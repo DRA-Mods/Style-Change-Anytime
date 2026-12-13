@@ -49,4 +49,9 @@
     <StyleChangeAnytimeCompatibilityRpgStyleInventory>RPG Style Inventory Revamped</StyleChangeAnytimeCompatibilityRpgStyleInventory>
     <StyleChangeAnytimeCompatibilityRpgStyleInventoryTooltip>If enabled, it'll be possible to change the style of items equipped by your colonists using RPG style inventory.\n\nThis only on affects equipped items, not the ones carried by them. To change the style you need to right-click on the item in their inventory.</StyleChangeAnytimeCompatibilityRpgStyleInventoryTooltip>
 
+    <StyleChangeAnytimeCompatibilityVanillaExpandedFramework>Vanilla Expanded Framework</StyleChangeAnytimeCompatibilityVanillaExpandedFramework>
+    <StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltip>If enabled, it'll be possible to pick the styles that Vanilla Expanded Framework randomly applies to items crafted by your colonists. It also prevents those random styles from replacing the style you picked for a bill.</StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltip>
+    <!-- Added at the end of the tooltip above. -->
+    <StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltipMultiplayer>While the Multiplayer mod is active, this only affects which styles you can pick. If other players have this setting enabled they can pick those styles themselves.</StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltipMultiplayer>
+
 </LanguageData>

@@ -27,6 +27,8 @@ public class StyleChangeAnytimeMod : Mod
             Harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
             if (Settings.rpgStyleInventoryCompatibility)
                 RpgStyleInventory.Patch();
+            if (Settings.vanillaExpandedFrameworkCompatibility || KeepBillStyleOverVef.IsAlwaysPatched)
+                KeepBillStyleOverVef.Patch();
             if (MP.enabled)
             {
                 MP.RegisterAll(Assembly.GetExecutingAssembly());

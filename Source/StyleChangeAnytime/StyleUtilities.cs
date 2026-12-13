@@ -47,16 +47,19 @@ public static class StyleUtilities
     public static string GetCategoryLabel(StyleCategoryDef category)
         => (string)category.LabelCap ?? category.defName;
 
-    // Vanilla random styles, followed by VEF's player crafted ones.
+    // Vanilla random styles, followed by VEF's player crafted ones (unless disabled in the settings).
     public static IEnumerable<ThingStyleDef> GetRandomStyles(ThingDef def)
         => (def.randomStyle ?? [])
-            .ConcatIfNotNull(VanillaExpandedFramework.GetPlayerCraftedStyles(def))
+            .ConcatIfNotNull(GetSelectablePlayerCraftedStyles(def))
             .Select(x => x.StyleDef)
             .Where(x => x != null)
             .Distinct();
 
     public static bool HasRandomStyles(ThingDef def)
-        => !def.randomStyle.NullOrEmpty() || !VanillaExpandedFramework.GetPlayerCraftedStyles(def).NullOrEmpty();
+        => !def.randomStyle.NullOrEmpty() || !GetSelectablePlayerCraftedStyles(def).NullOrEmpty();
+
+    private static List<ThingStyleChance> GetSelectablePlayerCraftedStyles(ThingDef def)
+        => StyleChangeAnytimeMod.Settings.vanillaExpandedFrameworkCompatibility ? VanillaExpandedFramework.GetPlayerCraftedStyles(def) : null;
 
     public static Texture2D GetInnerGraphicFor(Graphic graphic, int? index)
         => (Texture2D)graphic.ExtractInnerGraphicFor(null, index).MatAt(Rot4.East).mainTexture;

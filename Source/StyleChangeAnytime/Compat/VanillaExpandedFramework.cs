@@ -34,6 +34,7 @@ public static class VanillaExpandedFramework
     }
 
     // Styles that VEF can randomly apply to items crafted by the player. Can be null.
+    // Returns them even if the compatibility is disabled, so things that already have those styles are labeled correctly.
     public static List<ThingStyleChance> GetPlayerCraftedStyles(ThingDef def)
     {
         if (PlayerCraftedStylesField == null || def.modExtensions == null)

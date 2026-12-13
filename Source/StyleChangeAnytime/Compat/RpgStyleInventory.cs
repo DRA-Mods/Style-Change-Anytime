@@ -17,6 +17,14 @@ public static class RpgStyleInventory
 
     static RpgStyleInventory() => CanPatch = AddOptionToWornItem.TargetMethod() != null;
 
+    public static void OnSettingChanged(bool enabled)
+    {
+        if (enabled)
+            Patch();
+        else
+            Unpatch();
+    }
+
     public static void Patch()
     {
         if (!CanPatch)

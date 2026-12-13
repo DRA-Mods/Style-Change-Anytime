@@ -21,6 +21,7 @@ public class StyleChangeAnytimeSettings : ModSettings
     public ShowRestrictions showOnBillConfig = ShowRestrictions.Always;
 
     public bool rpgStyleInventoryCompatibility = true;
+    public bool vanillaExpandedFrameworkCompatibility = true;
 
     public bool devModeLogs = false;
 
@@ -48,6 +49,7 @@ public class StyleChangeAnytimeSettings : ModSettings
         Scribe_Values.Look(ref showOnBillConfig, nameof(showOnBillConfig), ShowRestrictions.Always);
 
         Scribe_Values.Look(ref rpgStyleInventoryCompatibility, nameof(rpgStyleInventoryCompatibility), true);
+        Scribe_Values.Look(ref vanillaExpandedFrameworkCompatibility, nameof(vanillaExpandedFrameworkCompatibility), true);
 
         Scribe_Values.Look(ref devModeLogs, nameof(devModeLogs), false);
     }
@@ -140,18 +142,18 @@ public class StyleChangeAnytimeSettings : ModSettings
 
         listing.Label("StyleChangeAnytimeCompatibilityPatches".Translate().CapitalizeFirst());
 
-        var prev = rpgStyleInventoryCompatibility;
-        listing.CheckboxLabeled(
+        CheckboxWithAction(
+            listing,
             "StyleChangeAnytimeCompatibilityRpgStyleInventory".Translate(),
-            ref rpgStyleInventoryCompatibility, 
-            "StyleChangeAnytimeCompatibilityRpgStyleInventoryTooltip".Translate());
-        if (prev != rpgStyleInventoryCompatibility)
-        {
-            if (rpgStyleInventoryCompatibility)
-                RpgStyleInventory.Patch();
-            else
-                RpgStyleInventory.Unpatch();
-        }
+            ref rpgStyleInventoryCompatibility,
+            "StyleChangeAnytimeCompatibilityRpgStyleInventoryTooltip".Translate(),
+            RpgStyleInventory.OnSettingChanged);
+        CheckboxWithAction(
+            listing,
+            "StyleChangeAnytimeCompatibilityVanillaExpandedFramework".Translate(),
+            ref vanillaExpandedFrameworkCompatibility,
+            $"{"StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltip".Translate()}\n\n{"StyleChangeAnytimeCompatibilityVanillaExpandedFrameworkTooltipMultiplayer".Translate()}",
+            KeepBillStyleOverVef.OnSettingChanged);
 
         if (devModeLogs || Prefs.DevMode)
         {
@@ -180,5 +182,14 @@ public class StyleChangeAnytimeSettings : ModSettings
 
             Find.WindowStack.Add(new FloatMenu(options));
         }
+    }
+
+    // Calls the action with the new value, only when the player changes it.
+    private static void CheckboxWithAction(Listing_Standard listing, string label, ref bool value, string tooltip, Action<bool> onChanged)
+    {
+        var prev = value;
+        listing.CheckboxLabeled(label, ref value, tooltip);
+        if (prev != value)
+            onChanged(value);
     }
 }
