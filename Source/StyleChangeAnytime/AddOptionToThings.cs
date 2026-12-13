@@ -201,5 +201,5 @@ public static class AddOptionToThings
 
     // Only use from the interface, and pass the result to sync methods. It depends on the local player's settings and permissions.
     internal static bool CanIgnoreFaction
-        => StyleChangeAnytimeMod.settings.ignoreFactionCheck && (!MP.IsInMultiplayer || MpUtils.CanUseDevMode);
+        => StyleChangeAnytimeMod.Settings.ignoreFactionCheck && (!MP.IsInMultiplayer || MpUtils.CanUseDevMode);
 }

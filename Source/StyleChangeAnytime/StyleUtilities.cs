@@ -76,7 +76,7 @@ public static class StyleUtilities
 
     public static List<StyleCategoryDef> FilterCategories(List<StyleCategoryDef> list)
     {
-        if (Find.IdeoManager.classicMode || StyleChangeAnytimeMod.settings.showAllStyles || list.NullOrEmpty())
+        if (Find.IdeoManager.classicMode || StyleChangeAnytimeMod.Settings.showAllStyles || list.NullOrEmpty())
             return list;
 
         var ideo = Faction.OfPlayer.ideos;
@@ -85,7 +85,7 @@ public static class StyleUtilities
 
         var primary = ideo.PrimaryIdeo;
 
-        if (StyleChangeAnytimeMod.settings.usePrimaryIdeoOnly && primary != null)
+        if (StyleChangeAnytimeMod.Settings.usePrimaryIdeoOnly && primary != null)
             return list.Where(def => primary.thingStyleCategories.Any(x => x.category == def)).ToList();
 
         var all = ideo.IdeosMinorListForReading
@@ -103,14 +103,14 @@ public static class StyleUtilities
     public static StyleChangeAnytimeSettings.ShowRestrictions GetCategoryFor(Thing thing)
         => (thing, thing.def.category) switch
         {
-            _ when thing.def.IsWithinCategory(ThingCategoryDefOf.Chunks) => StyleChangeAnytimeMod.settings.showOnChunks,
-            (Frame, _) => StyleChangeAnytimeMod.settings.showOnFrames,
-            (Blueprint, _) => StyleChangeAnytimeMod.settings.showOnBlueprints,
-            (Building, _) => StyleChangeAnytimeMod.settings.showOnBuildings,
-            (Plant, _) => StyleChangeAnytimeMod.settings.showOnPlants,
-            (_, ThingCategory.Item) => StyleChangeAnytimeMod.settings.showOnItems,
-            (_, ThingCategory.Building) => StyleChangeAnytimeMod.settings.showOnBuildings,
-            (_, ThingCategory.Plant) => StyleChangeAnytimeMod.settings.showOnPlants,
+            _ when thing.def.IsWithinCategory(ThingCategoryDefOf.Chunks) => StyleChangeAnytimeMod.Settings.showOnChunks,
+            (Frame, _) => StyleChangeAnytimeMod.Settings.showOnFrames,
+            (Blueprint, _) => StyleChangeAnytimeMod.Settings.showOnBlueprints,
+            (Building, _) => StyleChangeAnytimeMod.Settings.showOnBuildings,
+            (Plant, _) => StyleChangeAnytimeMod.Settings.showOnPlants,
+            (_, ThingCategory.Item) => StyleChangeAnytimeMod.Settings.showOnItems,
+            (_, ThingCategory.Building) => StyleChangeAnytimeMod.Settings.showOnBuildings,
+            (_, ThingCategory.Plant) => StyleChangeAnytimeMod.Settings.showOnPlants,
             _ => StyleChangeAnytimeSettings.ShowRestrictions.Never,
         };
 

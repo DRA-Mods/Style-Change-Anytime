@@ -59,13 +59,13 @@ public static class AddOptionToBills
         const int expected = 1;
         if (expected != patched)
             Log.Error($"[{StyleChangeAnytimeMod.ModName}] - removing vanilla style failed, patched {patched} out of {expected} calls. Method: {baseMethod.GetMethodNameWithNamespace()}");
-        else if (StyleChangeAnytimeMod.settings.devModeLogs)
+        else if (StyleChangeAnytimeMod.Settings.devModeLogs)
             Log.Message($"[{StyleChangeAnytimeMod.ModName}] - successfully patched {patched} out of {expected} calls for {baseMethod.GetMethodNameWithNamespace()}");
     }
 
     private static void InsertBillMenu(Dialog_BillConfig instance, Listing_Standard listing, ref Rect rect)
     {
-        if (!StyleChangeAnytimeMod.settings.showOnBillConfig.ShouldShow())
+        if (!StyleChangeAnytimeMod.Settings.showOnBillConfig.ShouldShow())
             return;
 
         var producedThing = instance.bill.recipe.ProducedThingDef;

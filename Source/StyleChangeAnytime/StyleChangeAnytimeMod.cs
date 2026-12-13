@@ -12,7 +12,7 @@ public class StyleChangeAnytimeMod : Mod
     public const string ModName = "Style Change Anytime";
 
     internal static Harmony Harmony => field ??= new Harmony("Dra.StyleChangeAnytime");
-    public static StyleChangeAnytimeSettings settings;
+    public static StyleChangeAnytimeSettings Settings { get; private set; }
 
     public StyleChangeAnytimeMod(ModContentPack content) : base(content)
     {
@@ -20,12 +20,12 @@ public class StyleChangeAnytimeMod : Mod
         // the settings files of mods that aren't ignored. Ours wouldn't be there, so we'd end up with the default settings.
         // Multiplayer is supposed to load before any other mod, so it should always be loaded by now.
         var ignoredSettingsMismatch = MpUtils.TryIgnoreSettingsMismatch(content.ModMetaData.PackageIdNonUnique);
-        settings = GetSettings<StyleChangeAnytimeSettings>();
+        Settings = GetSettings<StyleChangeAnytimeSettings>();
 
         LongEventHandler.ExecuteWhenFinished(() =>
         {
             Harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
-            if (settings.rpgStyleInventoryCompatibility)
+            if (Settings.rpgStyleInventoryCompatibility)
                 RpgStyleInventory.Patch();
             if (MP.enabled)
             {
@@ -36,7 +36,7 @@ public class StyleChangeAnytimeMod : Mod
         });
     }
 
-    public override void DoSettingsWindowContents(Rect inRect) => settings.DoSettingsWindowContents(inRect);
+    public override void DoSettingsWindowContents(Rect inRect) => Settings.DoSettingsWindowContents(inRect);
 
     public override string SettingsCategory() => "Style Change Anytime";
 }
