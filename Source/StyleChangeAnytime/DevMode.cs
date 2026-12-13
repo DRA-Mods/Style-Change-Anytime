@@ -34,7 +34,7 @@ public class DevMode
     private static string GetCategoryStringFor(Thing thing)
         => (thing, thing.def.category) switch
         {
-            _ when thing.def.thingCategories.NotNullAndContains(ThingCategoryDefOf.Chunks) => "Chunk",
+            _ when thing.def.IsWithinCategory(ThingCategoryDefOf.Chunks) => "Chunk",
             (Frame, _) => "Frame",
             (Blueprint, _) => "Blueprint",
             (Building, _) => "Building",

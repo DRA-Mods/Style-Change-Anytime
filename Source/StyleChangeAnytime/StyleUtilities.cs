@@ -103,7 +103,7 @@ public static class StyleUtilities
     public static StyleChangeAnytimeSettings.ShowRestrictions GetCategoryFor(Thing thing)
         => (thing, thing.def.category) switch
         {
-            _ when thing.def.thingCategories.NotNullAndContains(ThingCategoryDefOf.Chunks) => StyleChangeAnytimeMod.settings.showOnChunks,
+            _ when thing.def.IsWithinCategory(ThingCategoryDefOf.Chunks) => StyleChangeAnytimeMod.settings.showOnChunks,
             (Frame, _) => StyleChangeAnytimeMod.settings.showOnFrames,
             (Blueprint, _) => StyleChangeAnytimeMod.settings.showOnBlueprints,
             (Building, _) => StyleChangeAnytimeMod.settings.showOnBuildings,

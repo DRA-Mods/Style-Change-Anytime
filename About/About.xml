@@ -40,11 +40,11 @@
   <description>
 Do you like my mods? You can support me on Ko-Fi: https://ko-fi.com/sokyran
 
-This mod allows you to manually select a specific graphic for your buildings, items, production bills, or even plants. You're able to pick from any supported graphics, be it random graphic (like sculptures), Ideology styles, or random styles (like Royalty samurai helmet), or a mix of them (like Ideology styled sculptures).
+This mod allows you to manually select a specific graphic for your buildings, items, production bills, or even plants and chunks. You're able to pick from any supported graphics, be it random graphic (like sculptures), Ideology styles, or random styles (like Royalty samurai helmet), or a mix of them (like Ideology styled sculptures).
 
 For Ideology styles, by default, only the styles of the primary ideology can be picked. This can be changed in the settings to allow for either any style, or alternatively allowing for non-primary colony ideologies alongside the main one.
 
-The option to change styles is applied by default to everything possible (except plants) - this can be changed to display them only for specific things depending on preferences.
+The option to change styles is applied by default to everything possible (except plants and chunks) - this can be changed to display them only for specific things depending on preferences.
   </description>
   <descriptionsByVersion>
     <v1.4>

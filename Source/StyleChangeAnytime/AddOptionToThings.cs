@@ -9,7 +9,8 @@ using Verse;
 
 namespace StyleChangeAnytime;
 
-[HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetGizmos))]
+// Patches Thing rather than ThingWithComps, since some things (like chunks) have no comps. ThingWithComps calls the base method.
+[HarmonyPatch(typeof(Thing), nameof(Thing.GetGizmos))]
 public static class AddOptionToThings
 {
     public static readonly CachedTexture ChangeStyleTex;
@@ -24,7 +25,7 @@ public static class AddOptionToThings
             ChangeStyleTex = new("UI/Icons/SwitchFaction");
     }
 
-    private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> gizmos, ThingWithComps __instance)
+    private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> gizmos, Thing __instance)
     {
         foreach (var gizmo in gizmos)
             yield return gizmo;
@@ -34,9 +35,9 @@ public static class AddOptionToThings
             yield return changeStyleGizmo;
     }
 
-    private static Command_Action GetChangeStyleGizmo(ThingWithComps thing)
+    private static Command_Action GetChangeStyleGizmo(Thing thing)
     {
-        thing = thing.GetInnerIfMinified() as ThingWithComps;
+        thing = thing.GetInnerIfMinified();
 
         if (thing?.def == null)
             return null;
@@ -70,7 +71,7 @@ public static class AddOptionToThings
         return gizmo;
     }
 
-    public static void DisplayMenuFor(ThingWithComps thing, List<StyleCategoryDef> styles, bool onlySpecifiedThing)
+    public static void DisplayMenuFor(Thing thing, List<StyleCategoryDef> styles, bool onlySpecifiedThing)
     {
         var thingDef = GenConstruct.BuiltDefOf(thing.def) as ThingDef ?? thing.def;
         var stuff = thing.Stuff;
