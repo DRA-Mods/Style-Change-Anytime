@@ -76,7 +76,9 @@ public static class AddOptionToBills
 
         var relevantStyleCategories = StyleUtilities.FilterCategories(producedThing.RelevantStyleCategories);
 
-        if (!StyleUtilities.CanBeStyled(producedThing, relevantStyleCategories))
+        // If a style was picked before it became unavailable (for example, due to changed settings), still show the button so it can be reset.
+        var canBeStyled = StyleUtilities.CanBeStyled(producedThing, relevantStyleCategories);
+        if (!canBeStyled && instance.bill.globalStyle)
         {
             var rect4 = listing.GetRect(30f);
             Widgets.DrawHighlight(rect4);
@@ -109,6 +111,7 @@ public static class AddOptionToBills
             return;
 
         var options = new List<FloatMenuOption>();
+        var isCurrentStyleAvailable = false;
         var stuff = producedThing.MadeFromStuff ? GenStuff.DefaultStuffFor(producedThing) : null;
         var color = stuff == null ? Color.white : producedThing.GetColorForStuff(stuff);
 
@@ -116,9 +119,11 @@ public static class AddOptionToBills
         if (!canUseGlobalStyle)
             options.Add(new FloatMenuOption("StyleChangeAnytimeDefaultStyle".Translate().CapitalizeFirst(), () => SetStyle(instance.bill, null, null, true), instance.bill.recipe.UIIconThing, instance.bill.recipe.UIIcon, orderInPriority: 1000));
 
-        AddOptions(producedThing.graphicData.Graphic, null, "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst());
+        // If nothing can be picked, only leave the default option.
+        if (canBeStyled)
+            AddOptions(producedThing.graphicData.Graphic, null, "StyleChangeAnytimeNoStyle".Translate().CapitalizeFirst());
 
-        if (producedThing.CanBeStyled())
+        if (canBeStyled && producedThing.CanBeStyled())
         {
             if (canUseGlobalStyle)
             {
@@ -143,6 +148,19 @@ public static class AddOptionToBills
             }
         }
 
+        // Show the current style even if it can't be picked anymore, so it's clear why it's not one of the other options.
+        if (!instance.bill.globalStyle && !isCurrentStyleAvailable)
+        {
+            options.Add(new FloatMenuOption(
+                "StyleChangeAnytimeStyleUnavailable".Translate(buttonText.Named("LABEL")),
+                null,
+                Widgets.GetIconFor(producedThing, stuff, instance.bill.style, instance.bill.graphicIndexOverride),
+                color)
+            {
+                tooltip = "StyleChangeAnytimeStyleUnavailableTooltip".Translate(),
+            });
+        }
+
         if (options.Empty())
             options.Add(new FloatMenuOption("StyleChangeAnytimeChangeAppearanceDisabledNoCategories".Translate(), () => { }) { Disabled = true});
 
@@ -150,6 +168,9 @@ public static class AddOptionToBills
 
         void AddOptions(Graphic graphic, ThingStyleDef style, string label)
         {
+            if (style == instance.bill.style)
+                isCurrentStyleAvailable = true;
+
             if (graphic is Graphic_Collection collection && StyleUtilities.IsSupportedGraphic(collection))
             {
                 for (var i = 0; i < collection.subGraphics.Length; i++)
